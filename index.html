@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Magical Surprise for Rabbit! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars-container" id="starsContainer"></div>
+    
+    <!-- Sparkles Layer -->
+    <div class="sparkles" id="sparkles"></div>
+    
+    <!-- Magic Dust -->
+    <div class="magic-dust" id="magicDust"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Opening Screen -->
+        <div class="opening-screen" id="openingScreen">
+            <div class="magic-orb" id="magicOrb" onclick="revealSurprise()">
+                <div class="orb-glow"></div>
+                <div class="orb-sparkles">
+                    <span>✨</span><span>⭐</span><span>🌟</span>
+                </div>
+                <p class="orb-text">Click to Open Your Surprise!</p>
+            </div>
+            <p class="hint">✨ Something magical awaits... ✨</p>
+        </div>
+        
+        <!-- Surprise Content (Hidden Initially) -->
+        <div class="surprise-content" id="surpriseContent" style="display: none;">
+            <!-- Magic Entrance -->
+            <div class="magic-entrance" id="magicEntrance">
+                <div class="rabbit-magic">
+                    <span class="rabbit">🐰</span>
+                    <div class="magic-wand">✨</div>
+                </div>
+                <h1 class="title">✨ A Special Message for Rabbit ✨</h1>
+            </div>
+            
+            <!-- Floating Hearts -->
+            <div class="floating-hearts" id="floatingHearts"></div>
+            
+            <!-- Main Message Card -->
+            <div class="message-card" id="messageCard">
+                <div class="card-shine"></div>
+                <div class="card-content">
+                    <div class="stars-decoration">
+                        <span>⭐</span><span>✨</span><span>🌟</span><span>✨</span><span>⭐</span>
+                    </div>
+                    <h2 class="greeting">Hey Rabbit! 🌟</h2>
+                    <p class="main-message">
+                        ✨ <strong>You're amazing!</strong> ✨<br><br>
+                        Someone special thought of you today<br>
+                        and wanted to say...<br><br>
+                        <span class="highlight">You make the world brighter!</span><br>
+                        <span class="highlight">Your smile is magical!</span><br>
+                        <span class="highlight">You are loved more than you know!</span>
+                    </p>
+                    <div class="rabbit-dance">🐰💖🐰</div>
+                </div>
+            </div>
+            
+            <!-- Surprise Button -->
+            <button class="surprise-btn" onclick="showBigSurprise()">
+                🎁 Click for Another Surprise!
+            </button>
+            
+            <!-- Big Surprise (Hidden) -->
+            <div class="big-surprise" id="bigSurprise" style="display: none;">
+                <div class="confetti-container" id="confettiContainer"></div>
+                <div class="surprise-reveal">
+                    <h2>🎉 SURPRISE! 🎉</h2>
+                    <div class="big-heart">💖</div>
+                    <p class="final-message">
+                        <strong>Rabbit,</strong><br><br>
+                        You're not just a friend,<br>
+                        You're a <span class="magic-text">MAGICAL</span> part of someone's life!<br><br>
+                        Keep being the amazing person you are! 🌟<br><br>
+                        <em>Made with 💖 just for you!</em>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Photo Gallery Section -->
+            <section class="gallery-section" id="gallerySection">
+                <h2 class="section-title">📸 Our Memories 📸</h2>
+                <div class="photo-gallery">
+                    <div class="photo-frame-large" onclick="openPhotoModal(0)">
+                        <div class="photo-placeholder">📷<br>Click to add photo</div>
+                    </div>
+                    <div class="photo-frame-large" onclick="openPhotoModal(1)">
+                        <div class="photo-placeholder">📷<br>Click to add photo</div>
+                    </div>
+                    <div class="photo-frame-large" onclick="openPhotoModal(2)">
+                        <div class="photo-placeholder">📷<br>Click to add photo</div>
+                    </div>
+                </div>
+                <p class="gallery-hint">💝 Click on a frame to add your special photo!</p>
+            </section>
+            
+            <!-- Personal Letter Section -->
+            <section class="letter-section" id="letterSection">
+                <div class="letter-container" onclick="revealLetter()">
+                    <div class="letter-envelope">
+                        <div class="letter-flap"></div>
+                        <div class="letter-body">
+                            <span class="letter-icon">💌</span>
+                            <p>Click to read your personal letter</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="personal-letter" id="personalLetter" style="display: none;">
+                    <div class="letter-content">
+                        <button class="close-letter" onclick="closeLetter()">✕</button>
+                        <div class="letter-header">
+                            <span class="heart-seal">💖</span>
+                            <h3>A Letter for Rabbit</h3>
+                        </div>
+                        <div class="letter-text">
+                            <p>Dear Rabbit,</p>
+                            <p>✨ Every moment with you is magical! ✨</p>
+                            <p>You bring so much joy and laughter into my life. Your smile brightens my day, and your friendship means the world to me.</p>
+                            <p>On this special day, I wanted to remind you how amazing you are:</p>
+                            <ul class="special-list">
+                                <li>🌟 You have the kindest heart</li>
+                                <li>💫 Your laugh is contagious</li>
+                                <li>💖 You're a true friend</li>
+                                <li>✨ You make everything better</li>
+                            </ul>
+                            <p>Thank you for being you! 🎉</p>
+                            <p class="signed">With love,<br><span class="sender-name">[Your Name]</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Secret Message Section -->
+            <section class="secret-section">
+                <h2 class="section-title">🔮 Secret Message 🔮</h2>
+                <div class="crystal-ball" id="crystalBall" onclick="revealSecret()">
+                    <div class="crystal-outer">
+                        <div class="crystal-inner">
+                            <div class="crystal-shine"></div>
+                            <span class="crystal-sparkle">✨</span>
+                        </div>
+                    </div>
+                    <p class="crystal-hint">Click the crystal ball for a secret!</p>
+                </div>
+                <div class="secret-message" id="secretMessage" style="display: none;">
+                    <p>🤫 PS: You're the best! SHHH! 💖</p>
+                </div>
+            </section>
+            
+            <!-- Countdown Timer Section -->
+            <section class="countdown-section">
+                <h2 class="section-title">⏰ Counting Down to Magic ⏰</h2>
+                <div class="countdown-container">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">00</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Wish Star Section -->
+            <section class="wish-section">
+                <h2 class="section-title">⭐ Make a Wish ⭐</h2>
+                <div class="wish-star" id="wishStar" onclick="makeWish()">
+                    <span class="star-emoji">🌟</span>
+                    <p>Click to make a wish!</p>
+                </div>
+                <div class="wish-result" id="wishResult" style="display: none;">
+                    <p>✨ Your wish has been granted! ✨</p>
+                    <p class="wish-text" id="wishText"></p>
+                </div>
+            </section>
+            
+            <!-- Magic Trail -->
+            <div class="magic-trail" id="magicTrail"></div>
+        </div>
+        
+        <!-- Photo Modal -->
+        <div class="photo-modal" id="photoModal" style="display: none;">
+            <div class="modal-content">
+                <button class="close-modal" onclick="closePhotoModal()">✕</button>
+                <h3>Add Your Photo</h3>
+                <input type="text" id="photoUrl" class="photo-input" placeholder="Paste photo URL here...">
+                <button class="add-photo-btn" onclick="addPhoto()">Add Photo</button>
+                <p class="or-text">OR</p>
+                <input type="file" id="photoFile" class="file-input" accept="image/*">
+                <button class="upload-btn" onclick="uploadPhoto()">Upload Photo</button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>✨ A Little Magic Just for You ✨</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
